@@ -1,0 +1,8 @@
+{
+  "name": "Story Verse AI",
+  "description": "AI-powered book, comic, manga, children's story, character, illustration, audiobook, and publishing studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

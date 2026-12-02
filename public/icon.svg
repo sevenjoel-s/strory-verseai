@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F2D" />
+      <stop offset="100%" stop-color="#131B4D" />
+    </linearGradient>
+    <linearGradient id="bookGrad" x1="64" y1="144" x2="448" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0066FF" />
+      <stop offset="100%" stop-color="#8A2BE2" />
+    </linearGradient>
+    <linearGradient id="quillGrad" x1="240" y1="72" x2="424" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#00E6FF" />
+      <stop offset="100%" stop-color="#FF9800" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <path
+    d="M88 176C152 144 216 160 256 200C296 160 360 144 424 176V376C360 344 296 360 256 400C216 360 152 344 88 376V176Z"
+    fill="url(#bookGrad)"
+    stroke="#00E6FF"
+    stroke-width="14"
+    stroke-linejoin="round"
+  />
+  <path d="M256 200V400" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" />
+  <path d="M376 80C304 128 264 208 240 296C304 264 368 200 408 112L376 80Z" fill="url(#quillGrad)" />
+  <path d="M160 96L172 124L200 136L172 148L160 176L148 148L120 136L148 124L160 96Z" fill="#00E6FF" />
+  <circle cx="408" cy="248" r="16" fill="#FF9800" />
+</svg>

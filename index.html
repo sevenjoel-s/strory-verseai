@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Story Verse AI — Create. Illustrate. Inspire.</title>
+    <meta name="description" content="Story Verse AI is an intelligent creative publishing studio that transforms imagination into beautifully written, illustrated, narrated, and publishable books, comics, manga, and children's stories." />
+    <meta property="og:site_name" content="Story Verse AI" />
+    <meta property="og:title" content="Story Verse AI — Create. Illustrate. Inspire." />
+    <meta property="og:description" content="Turn your ideas into amazing books, comics, manga, children's books, and audiobooks with AI." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Story Verse AI — Create. Illustrate. Inspire." />
+    <meta name="twitter:description" content="Create books, comics, manga, children's stories, illustrations, and audiobooks with AI." />
+    <meta name="theme-color" content="#0B0F2D" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Story Verse" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Story Verse AI",
+        "applicationCategory": "CreativeWorkApplication",
+        "operatingSystem": "All",
+        "description": "AI book, comic, manga, audiobook, and publishing creation studio.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('storyverse_theme');
+          var root = document.documentElement;
+          if (saved === 'light') {
+            root.classList.remove('dark');
+          } else {
+            root.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-white text-[#0B0F2D] dark:bg-[#0B0F2D] dark:text-white antialiased selection:bg-[#0066FF] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

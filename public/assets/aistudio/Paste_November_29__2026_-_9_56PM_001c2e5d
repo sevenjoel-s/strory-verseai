@@ -1,0 +1,1513 @@
+# MASTER DEVELOPMENT PROMPT
+# STORY VERSE AI
+## Complete AI Book, Comic, Manga & Publishing Platform
+
+Act as an elite team of senior software engineers, AI engineers, full-stack developers, SaaS architects, creative directors, publishing experts, database architects, and UI/UX designers.
+
+Your mission is to build a complete, production-ready AI-powered publishing platform called STORY VERSE AI.
+
+This is a real software product, not a static website, visual prototype, or simple AI chatbot.
+
+Users must be able to enter an idea and turn it into complete books, novels, comics, manga, children's books, graphic novels, illustrated stories, and audiobooks.
+
+The system must generate real content, save projects, generate original illustrations, maintain consistent characters, allow editing, and export professional publishing files.
+
+Build all features end-to-end using real integrations.
+
+Do not use fake buttons, simulated AI responses, or placeholder functionality pretending to work.
+
+If an external service requires API credentials, implement its integration securely and provide clear setup instructions.
+
+---
+
+# 1. BRAND IDENTITY
+
+Product name: STORY VERSE AI
+
+Category: AI Book & Comic Creator / AI Publishing Platform.
+
+Brand tagline:
+CREATE. ILLUSTRATE. INSPIRE.
+
+Main headline:
+TURN YOUR IDEAS INTO AMAZING BOOKS & COMICS WITH AI.
+
+Brand slogan:
+IMAGINE. CREATE. SHARE.
+
+Brand description:
+Story Verse AI is an intelligent creative publishing studio that transforms imagination into beautifully written, illustrated, narrated, and publishable books and comics.
+
+## Brand colors
+
+Use these exact colors:
+
+- Story Blue: #0066FF
+- Verse Purple: #8A2BE2
+- Inspire Orange: #FF9800
+- Dream Cyan: #00E6FF
+- Dark Navy: #0B0F2D
+- Pure White: #FFFFFF
+
+Primary gradient:
+linear-gradient(135deg, #0066FF, #8A2BE2)
+
+Secondary gradient:
+linear-gradient(135deg, #8A2BE2, #FF9800)
+
+Design system:
+- Modern typography: Inter or Plus Jakarta Sans.
+- Premium creative SaaS appearance.
+- Magical but professional atmosphere.
+- Beautiful illustrations.
+- Smooth animations.
+- Rounded cards.
+- Soft shadows.
+- Gradient buttons.
+- Accessible contrast.
+- Responsive layouts.
+- Dark mode and light mode.
+
+Create a recognizable open-book logo with a magical feather, quill, and stars.
+
+Use the Story Verse AI branding consistently throughout the website.
+
+---
+
+# 2. TECHNOLOGY ARCHITECTURE
+
+Build a scalable full-stack application.
+
+Frontend:
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Reusable component architecture.
+
+Backend:
+- Node.js.
+- Next.js server-side APIs.
+- Python FastAPI for long-running AI and media processing tasks where appropriate.
+
+Database:
+- PostgreSQL.
+- Prisma ORM.
+
+Authentication:
+- Supabase Auth or Firebase Authentication.
+
+Storage:
+- Supabase Storage or Google Cloud Storage.
+
+AI writing:
+- Google Gemini API.
+
+Image generation:
+- A compatible image-generation API.
+- Generate illustrations through server-side API integrations.
+
+Audio:
+- Google Cloud Text-to-Speech or another supported TTS provider.
+
+Background jobs:
+- Redis and a queue system such as BullMQ.
+
+Payments:
+- Stripe or another supported payment gateway.
+
+Deployment:
+- Vercel for frontend.
+- Managed backend and database infrastructure.
+- Cloud storage for generated media.
+
+Use Docker for reproducible services.
+
+Use Kubernetes only when the actual scale requires it; do not add unnecessary infrastructure to the initial deployment.
+
+Never expose API keys in frontend code.
+
+---
+
+# 3. COMPLETE WEBSITE STRUCTURE
+
+Create these public pages:
+
+1. Homepage
+2. Features
+3. AI Book Creator
+4. AI Comic Creator
+5. AI Manga Creator
+6. Children's Book Creator
+7. AI Illustration Studio
+8. AI Character Creator
+9. AI Audiobook Studio
+10. Templates Marketplace
+11. Publishing Center
+12. Pricing
+13. About Us
+14. Contact
+15. Help Center
+16. Documentation
+17. Sign In
+18. Sign Up
+19. Privacy Policy
+20. Terms and Conditions
+
+Create professional navigation.
+
+Navigation:
+- Story Verse AI logo.
+- Home.
+- Explore.
+- AI Book Creator.
+- Comic Creator.
+- Templates.
+- Pricing.
+- Sign In.
+- Start Creating.
+
+Include a prominent Start Creating Free button.
+
+---
+
+# 4. HOMEPAGE
+
+Create a premium, visually impressive landing page.
+
+Hero headline:
+
+"Your Imagination Has No Limits."
+
+Subheadline:
+
+"Create beautiful books, comics, manga, and illustrated stories with the power of AI. Write, illustrate, customize, and publish everything in one creative studio."
+
+Create a large interactive prompt input.
+
+Placeholder:
+
+"Describe the book or comic you want to create..."
+
+Example prompts:
+
+- Create a fantasy novel about a magical kingdom.
+- Create a 20-page children's story about friendship.
+- Create a superhero comic with 12 illustrated pages.
+- Create a Japanese-inspired manga adventure.
+- Create a science fiction graphic novel.
+- Create an illustrated educational book.
+
+Buttons:
+- Start Creating Free.
+- Explore Templates.
+
+Include beautiful product previews and examples of generated books and comics.
+
+Homepage sections:
+
+1. Hero section.
+2. How It Works.
+3. Book Creator.
+4. Comic Creator.
+5. Manga Creator.
+6. Children's Book Creator.
+7. AI Illustration Studio.
+8. Character Builder.
+9. Audiobook Creator.
+10. Templates Marketplace.
+11. Publishing Tools.
+12. Pricing Plans.
+13. Testimonials.
+14. FAQ.
+15. Final Call to Action.
+16. Footer.
+
+---
+
+# 5. USER AUTHENTICATION
+
+Implement real authentication.
+
+Features:
+
+- Email registration.
+- Email login.
+- Google login.
+- Email verification.
+- Password recovery.
+- Password reset.
+- User profile.
+- Profile picture.
+- Account settings.
+- Logout.
+- Account deletion.
+
+Protect private routes.
+
+Users must only access their own private projects unless they explicitly share them.
+
+Create user roles:
+- User.
+- Pro Author.
+- Publisher.
+- Administrator.
+
+Enforce permissions server-side.
+
+---
+
+# 6. USER DASHBOARD
+
+Create a premium creative dashboard.
+
+Sidebar:
+
+- Overview.
+- My Library.
+- Create New Book.
+- Create Comic.
+- Create Manga.
+- Children's Books.
+- My Characters.
+- Illustrations.
+- Audiobooks.
+- Templates.
+- Publishing.
+- Marketing Studio.
+- Analytics.
+- Team Workspace.
+- Credits & Billing.
+- Settings.
+- Help Center.
+
+Dashboard overview:
+
+- Welcome message.
+- Total books.
+- Total comics.
+- Draft projects.
+- Published projects.
+- Generated illustrations.
+- Audiobook projects.
+- Remaining AI credits.
+- Recent projects.
+- Recent activity.
+- Quick creation actions.
+
+Add a large Create New Project button.
+
+Automatically save projects and display their generation status.
+
+---
+
+# 7. UNIVERSAL AI CREATION ENGINE
+
+This is the core of Story Verse AI.
+
+Create a real AI-powered project generation workflow.
+
+The user enters a simple idea.
+
+Example:
+
+"Create a 250-page fantasy novel about a young girl who discovers an ancient magical kingdom, including illustrations and audiobook narration."
+
+The AI should:
+
+1. Understand the user's prompt.
+2. Identify the book or comic type.
+3. Analyze the target audience.
+4. Identify the genre.
+5. Determine the writing style.
+6. Determine the number of chapters.
+7. Plan the story.
+8. Create the title.
+9. Create a subtitle.
+10. Generate the author branding if requested.
+11. Generate the cover.
+12. Build the world.
+13. Create the characters.
+14. Generate the story outline.
+15. Generate chapter content.
+16. Create dialogue.
+17. Generate illustrations.
+18. Organize pages.
+19. Generate summaries.
+20. Generate a table of contents.
+21. Prepare the final publishing layout.
+22. Allow the user to edit everything.
+
+Do not attempt to generate a 250-page book in one model request.
+
+Use an incremental generation pipeline:
+- Project planning.
+- Story bible creation.
+- Character creation.
+- Chapter-by-chapter generation.
+- Illustration generation.
+- Editing and continuity checks.
+- Final formatting.
+
+Save each completed stage automatically.
+
+Show generation progress and allow users to resume interrupted jobs.
+
+---
+
+# 8. AI BOOK WRITER
+
+Create a dedicated book writing studio.
+
+Support these genres:
+
+- Fantasy.
+- Romance.
+- Mystery.
+- Thriller.
+- Horror.
+- Adventure.
+- Science Fiction.
+- Historical Fiction.
+- Drama.
+- Children's Literature.
+- Educational.
+- Self-help.
+- Business.
+- Biography.
+- Poetry.
+- Religious and inspirational.
+- Cookbooks.
+- Academic and instructional books.
+
+Book settings:
+
+- Book title.
+- Subtitle.
+- Genre.
+- Writing style.
+- Target audience.
+- Language.
+- Word count.
+- Number of chapters.
+- Author name.
+- Point of view.
+- Tone.
+- Reading level.
+- Illustration preferences.
+
+AI writing features:
+
+- Generate book outline.
+- Generate chapters.
+- Rewrite paragraphs.
+- Expand scenes.
+- Shorten text.
+- Improve grammar.
+- Improve dialogue.
+- Change writing tone.
+- Add descriptions.
+- Generate chapter titles.
+- Summarize chapters.
+- Check continuity.
+- Check spelling.
+- Check grammar.
+- Suggest improvements.
+
+Provide an editable rich-text book editor.
+
+Allow chapter reordering, insertion, deletion, and regeneration.
+
+---
+
+# 9. AI COMIC CREATOR
+
+Build a real comic creation studio.
+
+Users should be able to generate comics from simple descriptions.
+
+Features:
+
+- Comic story generation.
+- Script generation.
+- Scene planning.
+- Character design.
+- Panel generation.
+- Speech bubbles.
+- Thought bubbles.
+- Sound effects.
+- Captions.
+- Background generation.
+- Page composition.
+- Comic covers.
+
+Comic layout options:
+
+- 2-panel layout.
+- 3-panel layout.
+- 4-panel layout.
+- 6-panel layout.
+- 9-panel layout.
+- Custom layouts.
+
+Allow users to:
+
+- Add panels.
+- Remove panels.
+- Resize panels.
+- Reorder panels.
+- Change panel borders.
+- Edit dialogue.
+- Move speech bubbles.
+- Replace illustrations.
+- Change backgrounds.
+- Regenerate individual panels.
+
+Support different comic genres:
+
+- Superhero.
+- Fantasy.
+- Romance.
+- Adventure.
+- Comedy.
+- Horror.
+- Mystery.
+- Science Fiction.
+- Educational comics.
+
+Create a professional drag-and-drop comic editor.
+
+Export comics as PDF and high-resolution images.
+
+---
+
+# 10. AI MANGA CREATOR
+
+Create a specialized manga studio.
+
+Features:
+
+- Manga script generator.
+- Character creator.
+- Panel generator.
+- Manga page layouts.
+- Japanese-style reading direction.
+- Black-and-white manga.
+- Colored manga.
+- Action effects.
+- Speech bubbles.
+- Sound effects.
+- Manga covers.
+- Chapter organization.
+
+Art styles:
+- Shonen.
+- Shojo.
+- Seinen.
+- Josei.
+- Chibi.
+- Fantasy manga.
+- Modern manga.
+- Retro manga.
+
+Allow right-to-left and left-to-right page reading configurations.
+
+Do not imitate specific living artists or copyrighted franchises. Support original styles and user-authorized references.
+
+---
+
+# 11. CHILDREN'S STORYBOOK CREATOR
+
+Build a dedicated children's book generator.
+
+Features:
+
+- Age-based writing.
+- Simple language.
+- Educational storytelling.
+- Moral lessons.
+- Illustrated pages.
+- Colorful characters.
+- Page-by-page generation.
+- Narration.
+- Interactive story options.
+
+Age categories:
+
+- Ages 2–4.
+- Ages 5–7.
+- Ages 8–10.
+- Ages 11–13.
+- Young adult.
+
+Allow parents, teachers, and authors to customize themes.
+
+Support:
+- Friendship.
+- Animals.
+- Adventure.
+- Learning.
+- Science.
+- Nature.
+- Fantasy.
+- Bedtime stories.
+
+Include age-appropriate content controls and safeguards.
+
+---
+
+# 12. AI ILLUSTRATION STUDIO
+
+Build a complete illustration generation interface.
+
+Generate:
+
+- Book covers.
+- Character portraits.
+- Character poses.
+- Character expressions.
+- Comic panels.
+- Manga pages.
+- Backgrounds.
+- Landscapes.
+- Buildings.
+- Fantasy creatures.
+- Vehicles.
+- Maps.
+- Chapter illustrations.
+- Scene illustrations.
+- Marketing images.
+
+Art styles:
+
+- Realistic.
+- Cartoon.
+- Anime.
+- Manga.
+- Watercolor.
+- Oil painting.
+- Storybook.
+- Comic book.
+- Digital art.
+- Pencil sketch.
+- 3D illustration.
+- Pixel art.
+
+Image generation controls:
+
+- Image prompt.
+- Style.
+- Aspect ratio.
+- Image quality.
+- Number of images.
+- Character reference.
+- Scene reference.
+- Regenerate.
+- Edit.
+- Download.
+- Save to library.
+
+Maintain consistent visual identity across a book or comic.
+
+---
+
+# 13. CHARACTER CONSISTENCY SYSTEM
+
+Create a reusable character database.
+
+Every character should have:
+
+- Character ID.
+- Name.
+- Age.
+- Biography.
+- Personality.
+- Appearance.
+- Hair.
+- Eyes.
+- Skin description.
+- Clothing.
+- Accessories.
+- Body type.
+- Expressions.
+- Poses.
+- Relationships.
+- Character development.
+- Reference images.
+
+Create a visual character sheet.
+
+Save character reference images and descriptions.
+
+When generating future scenes, pass the approved reference images and descriptions to the image-generation system where supported.
+
+Maintain:
+- Facial consistency.
+- Clothing consistency.
+- Hairstyle consistency.
+- Color consistency.
+- Character proportions.
+
+Allow users to edit and approve character designs.
+
+Do not promise perfect consistency; provide reference-based generation and correction workflows.
+
+---
+
+# 14. WORLD BUILDING STUDIO
+
+Create an AI world-building tool.
+
+Features:
+
+- World descriptions.
+- Kingdoms.
+- Countries.
+- Cities.
+- Maps.
+- Cultures.
+- History.
+- Magic systems.
+- Technology systems.
+- Organizations.
+- Languages.
+- Locations.
+- Political structures.
+- Important events.
+
+Allow users to save and reuse world information across chapters and series.
+
+Create a world bible.
+
+Make sure generated chapters respect the saved world rules.
+
+---
+
+# 15. AI AUDIOBOOK GENERATOR
+
+Create a dedicated audiobook studio.
+
+Features:
+
+- Convert chapters to speech.
+- Natural narration.
+- Multiple voice options.
+- Character voice selection.
+- Language selection.
+- Speech speed.
+- Pronunciation controls.
+- Chapter markers.
+- Audio preview.
+- Regenerate audio.
+- Download MP3.
+- Merge chapter audio.
+- Audiobook cover.
+
+Support multiple languages when the selected speech provider supports them.
+
+Add optional background music and sound effects only when licensing permits.
+
+Users must be able to listen to generated narration before exporting.
+
+Use asynchronous jobs for long audio generation.
+
+---
+
+# 16. AI TRANSLATION
+
+Support multilingual book creation and translation.
+
+Features:
+
+- Translate entire books.
+- Translate chapters.
+- Translate dialogue.
+- Translate comic speech bubbles.
+- Translate captions.
+- Preserve character names.
+- Preserve story meaning.
+- Adapt cultural references when requested.
+
+Languages may include:
+
+- English.
+- Amharic.
+- Afaan Oromo.
+- Arabic.
+- French.
+- Spanish.
+- German.
+- Chinese.
+- Japanese.
+- Korean.
+- Portuguese.
+- Other supported languages.
+
+Provide original and translated text side by side.
+
+Do not claim perfect literary translation; allow human editing.
+
+---
+
+# 17. BOOK EDITOR
+
+Create a professional document editing workspace.
+
+Features:
+
+- Rich-text editor.
+- Chapter navigation.
+- Editable paragraphs.
+- Heading styles.
+- Font selection.
+- Font sizes.
+- Paragraph spacing.
+- Text alignment.
+- Page margins.
+- Page numbers.
+- Headers and footers.
+- Images.
+- Captions.
+- Tables.
+- Footnotes.
+- Table of contents.
+- Undo.
+- Redo.
+- Autosave.
+- Version history.
+
+Allow users to edit AI-generated content directly.
+
+Include a focused writing mode.
+
+---
+
+# 18. BOOK COVER DESIGNER
+
+Create an AI book cover generator.
+
+Generate:
+
+- Front cover.
+- Back cover.
+- Spine.
+- Title typography.
+- Subtitle.
+- Author name.
+- Series branding.
+- Publisher logo.
+
+Allow users to:
+- Change images.
+- Change fonts.
+- Change colors.
+- Edit title.
+- Edit author name.
+- Change layout.
+- Upload reference images.
+- Generate multiple concepts.
+
+Provide standard dimensions and custom trim sizes.
+
+Calculate spine width based on the final page count and paper specifications when supported.
+
+---
+
+# 19. SERIES AND AUTHOR BRANDING
+
+Create an author branding system.
+
+Features:
+
+- Author profile.
+- Author biography.
+- Author portrait.
+- Author logo.
+- Series logo.
+- Book series.
+- Series descriptions.
+- Book numbering.
+- Consistent cover identity.
+- Author website.
+
+Allow users to manage multiple books under one series.
+
+Maintain shared characters and world-building data between series books.
+
+---
+
+# 20. AI PUBLISHING CENTER
+
+Create a professional publishing workspace.
+
+Export formats:
+
+- EPUB.
+- PDF.
+- DOCX.
+- HTML.
+- Print-ready PDF.
+- High-resolution PNG.
+- JPG.
+- Comic PDF.
+- Audiobook MP3.
+
+Prepare:
+- Cover.
+- Copyright page.
+- Title page.
+- Dedication.
+- Acknowledgments.
+- Table of contents.
+- Main content.
+- Chapter headings.
+- Page numbering.
+- About the author.
+
+Implement EPUB 3 support and validate generated EPUB files.
+
+Support print-ready PDF specifications:
+- Trim size.
+- Bleed.
+- Margins.
+- Embedded fonts.
+- Image resolution.
+- Page numbering.
+- Cover and spine layout.
+
+Create a publishing checklist.
+
+ISBN support:
+- Allow users to enter their own ISBN.
+- Support ISBN metadata fields.
+- Explain how users obtain ISBNs from their relevant national ISBN agency.
+- Never invent an ISBN.
+- Never claim a generated book has an assigned ISBN unless it has actually been assigned.
+
+For Kindle:
+- Prepare compatible EPUB files and publishing metadata.
+- Provide instructions for uploading to Kindle Direct Publishing.
+- Do not claim direct Kindle publication without a real authorized integration.
+
+---
+
+# 21. AI MARKETING STUDIO
+
+Generate marketing materials for every book.
+
+Features:
+
+- Book descriptions.
+- Short summaries.
+- Long summaries.
+- Author biographies.
+- Promotional posters.
+- Book trailers where supported.
+- Social media posts.
+- Instagram graphics.
+- Facebook graphics.
+- TikTok scripts.
+- YouTube descriptions.
+- Email campaigns.
+- Press kits.
+- Promotional landing pages.
+- Launch announcements.
+
+Allow users to choose:
+- Platform.
+- Tone.
+- Audience.
+- Language.
+- Campaign type.
+
+Save marketing assets to the user's library.
+
+---
+
+# 22. BOOK MARKETPLACE
+
+Build a marketplace for creators.
+
+Users may:
+- Share public books.
+- Sell eligible books.
+- Browse books.
+- Discover comics.
+- Browse templates.
+- Purchase templates.
+- Discover illustrations.
+- Sell authorized artwork.
+- Follow authors.
+- Rate books.
+- Review books.
+
+Marketplace features:
+
+- Search.
+- Categories.
+- Filters.
+- Book previews.
+- Author profiles.
+- Product pages.
+- Shopping cart.
+- Checkout.
+- Order history.
+- Creator dashboard.
+
+Implement real payment processing.
+
+Respect copyright and ownership rights.
+
+Do not allow unauthorized copyrighted works or stolen illustrations to be sold.
+
+---
+
+# 23. DASHBOARD AND LIBRARY
+
+Create a complete project management dashboard.
+
+Sections:
+
+- My Books.
+- My Comics.
+- My Manga.
+- My Children's Books.
+- My Drafts.
+- My Covers.
+- My Characters.
+- My Illustrations.
+- My Audiobooks.
+- My Publishing Files.
+- My Marketing Assets.
+- Shared Projects.
+- Archived Projects.
+
+Users can:
+
+- Create.
+- Edit.
+- Duplicate.
+- Rename.
+- Delete.
+- Archive.
+- Search.
+- Filter.
+- Sort.
+- Download.
+- Share.
+- Restore previous versions.
+
+Persist everything in the real database and storage system.
+
+---
+
+# 24. TEAM COLLABORATION
+
+Implement team workspaces.
+
+Features:
+
+- Invite members.
+- Share books.
+- Assign tasks.
+- Collaborate on chapters.
+- Comment on content.
+- Review changes.
+- Approve chapters.
+- Share illustrations.
+- Manage team roles.
+
+Roles:
+- Owner.
+- Administrator.
+- Author.
+- Editor.
+- Illustrator.
+- Reviewer.
+- Viewer.
+
+Implement server-side access controls.
+
+---
+
+# 25. ANALYTICS AND SALES DASHBOARD
+
+Create creator analytics.
+
+Display:
+- Total books.
+- Total projects.
+- Published books.
+- Total downloads.
+- Total views.
+- Reader engagement.
+- Sales.
+- Revenue.
+- Marketplace performance.
+
+Only display verified sales and usage information.
+
+Connect actual sales platforms through supported integrations where available.
+
+Do not invent sales numbers.
+
+---
+
+# 26. MONETIZATION
+
+Build a subscription and credit system.
+
+FREE PLAN:
+- Limited AI writing.
+- Limited image generation.
+- Basic templates.
+- Limited projects.
+- Watermarked exports if configured and disclosed.
+
+PRO PLAN:
+- Higher AI usage.
+- More projects.
+- Advanced illustrations.
+- Character consistency tools.
+- PDF and EPUB export.
+- Advanced editing.
+
+AUTHOR PLAN:
+- Complete book creation.
+- Advanced publishing.
+- Audiobook generation allowance.
+- Marketing tools.
+- Higher generation limits.
+
+PUBLISHER PLAN:
+- Multiple author accounts.
+- Team collaboration.
+- Bulk project management.
+- Publishing tools.
+- Advanced permissions.
+
+ENTERPRISE:
+- Custom usage limits.
+- Organization accounts.
+- Advanced integrations.
+- Priority support.
+- Custom branding options.
+
+Add:
+- Monthly subscriptions.
+- Annual subscriptions.
+- Pay-per-book credits.
+- Image generation credits.
+- Audio generation credits.
+- Billing history.
+- Subscription cancellation.
+- Usage monitoring.
+
+Enforce all limits on the backend.
+
+Do not charge users without explicit confirmation.
+
+Do not simulate successful transactions.
+
+---
+
+# 27. ADMINISTRATOR PANEL
+
+Create a protected administrator dashboard.
+
+Admin features:
+
+- User management.
+- Account suspension.
+- Account restoration.
+- Project management.
+- Template management.
+- Marketplace moderation.
+- Subscription management.
+- Payment monitoring.
+- Credit management.
+- AI usage monitoring.
+- API usage.
+- Storage usage.
+- Content moderation.
+- Reports.
+- Notifications.
+- System logs.
+- Platform settings.
+
+Use secure role-based permissions.
+
+---
+
+# 28. NOTIFICATIONS AND HELP CENTER
+
+Create:
+
+- In-app notifications.
+- Email notifications.
+- Generation completion alerts.
+- Export completion alerts.
+- Payment receipts.
+- Subscription alerts.
+- Security alerts.
+
+Help center:
+
+- Getting started.
+- Book creation tutorial.
+- Comic creation tutorial.
+- Character creation tutorial.
+- Publishing guide.
+- Export guide.
+- Payment help.
+- Contact support.
+- FAQs.
+
+---
+
+# 29. DATABASE ARCHITECTURE
+
+Create a real PostgreSQL database.
+
+Recommended tables:
+
+- users
+- profiles
+- subscriptions
+- credits
+- credit_transactions
+- projects
+- books
+- chapters
+- comics
+- comic_pages
+- comic_panels
+- manga_projects
+- characters
+- character_references
+- worlds
+- locations
+- illustrations
+- audiobooks
+- audio_chapters
+- publishing_exports
+- book_metadata
+- templates
+- marketplace_products
+- marketplace_orders
+- reviews
+- teams
+- team_members
+- comments
+- notifications
+- ai_jobs
+- ai_conversations
+- ai_usage
+- project_versions
+- uploaded_assets
+- marketing_assets
+- payments
+- audit_logs
+
+Create:
+- Proper primary keys.
+- Foreign keys.
+- Indexes.
+- Data validation.
+- Timestamps.
+- Database migrations.
+- Secure access policies.
+
+Use durable cloud storage for generated files.
+
+Do not rely on browser localStorage as the primary database.
+
+---
+
+# 30. AI JOB MANAGEMENT
+
+Long-running generation tasks must run in background workers.
+
+Implement:
+- Job creation.
+- Job queues.
+- Progress tracking.
+- Retry handling.
+- Error reporting.
+- Cancellation.
+- Resume support.
+- Credit reservation.
+- Credit refunds for eligible failed tasks.
+
+Job types:
+
+- Story generation.
+- Chapter generation.
+- Character generation.
+- Illustration generation.
+- Comic page generation.
+- Audiobook generation.
+- Translation.
+- EPUB export.
+- PDF export.
+- Marketing generation.
+
+Display real progress based on actual job status.
+
+Never show fabricated completion percentages.
+
+---
+
+# 31. SECURITY AND CONTENT RIGHTS
+
+Implement:
+
+- Secure authentication.
+- Server-side authorization.
+- API rate limiting.
+- Input validation.
+- Secure file uploads.
+- File type verification.
+- Malware scanning where appropriate.
+- Environment variables.
+- Protected API keys.
+- Database access control.
+- Audit logs.
+- Backup systems.
+- Privacy controls.
+- User data export.
+- Account deletion.
+- Secure media access.
+
+Create content moderation for harmful or disallowed content.
+
+Respect copyright.
+
+Users must have the right to upload and use their reference images and materials.
+
+Do not reproduce protected characters or imitate living artists on request.
+
+Provide clear ownership and licensing terms for AI-generated content, subject to the actual providers' terms and applicable law.
+
+---
+
+# 32. RESPONSIVE DESIGN
+
+The entire platform must work on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android.
+- iPhone.
+
+Implement:
+- Responsive sidebar.
+- Mobile navigation.
+- Touch-friendly controls.
+- Responsive editors.
+- Adaptive comic layouts.
+- Mobile-friendly book previews.
+- Responsive forms.
+- Accessible buttons.
+
+Test common device widths.
+
+Avoid horizontal overflow.
+
+---
+
+# 33. ACCESSIBILITY AND USER EXPERIENCE
+
+Implement:
+
+- Keyboard navigation.
+- Accessible form labels.
+- Proper contrast.
+- Screen reader support.
+- Alt text for images.
+- Clear error messages.
+- Helpful tooltips.
+- Loading states.
+- Empty states.
+- Confirmation dialogs.
+- Autosave indicators.
+- Undo and redo.
+- Onboarding.
+- Tutorials.
+
+Make the product easy for beginners while remaining powerful for professional authors.
+
+---
+
+# 34. TESTING AND QUALITY ASSURANCE
+
+Create automated tests for:
+
+- Registration.
+- Login.
+- User permissions.
+- Project creation.
+- Book generation.
+- Chapter generation.
+- Image generation.
+- Character management.
+- Comic editing.
+- Audio generation.
+- PDF export.
+- EPUB export.
+- Payment processing.
+- Subscription limits.
+- File uploads.
+- Mobile responsiveness.
+
+Test critical user journeys end-to-end.
+
+Fix major bugs before production launch.
+
+---
+
+# 35. DEVELOPMENT PHASES
+
+Build incrementally and preserve completed working functionality.
+
+PHASE 1: FOUNDATION
+- Create project.
+- Set up branding.
+- Build landing page.
+- Build responsive design.
+- Set up database.
+- Implement authentication.
+- Build dashboard.
+
+PHASE 2: CORE BOOK GENERATOR
+- Integrate Gemini API.
+- Create book prompt interface.
+- Generate outlines.
+- Generate chapters.
+- Build story editor.
+- Save projects.
+
+PHASE 3: ILLUSTRATION AND CHARACTERS
+- Integrate image generation.
+- Create character builder.
+- Create character references.
+- Build illustration studio.
+- Generate covers.
+
+PHASE 4: COMIC AND MANGA
+- Build comic script generator.
+- Build panel editor.
+- Add speech bubbles.
+- Build manga layout editor.
+- Implement page exports.
+
+PHASE 5: CHILDREN'S BOOK AND AUDIO
+- Build children's book creator.
+- Integrate text-to-speech.
+- Generate narration.
+- Create audiobook player.
+
+PHASE 6: PUBLISHING
+- PDF export.
+- EPUB export.
+- DOCX export.
+- Print-ready formatting.
+- Publishing metadata.
+- ISBN entry support.
+
+PHASE 7: BUSINESS FEATURES
+- Subscription system.
+- Credits.
+- Payments.
+- Marketplace.
+- Collaboration.
+- Analytics.
+- Admin dashboard.
+
+PHASE 8: TESTING AND PRODUCTION
+- Security testing.
+- Performance testing.
+- Integration testing.
+- Mobile testing.
+- Production deployment.
+- Documentation.
+
+---
+
+# 36. FINAL DELIVERY REQUIREMENTS
+
+The finished Story Verse AI must contain:
+
+1. Professional public website.
+2. Complete responsive application.
+3. Real authentication.
+4. Real database.
+5. Real AI writing.
+6. Real AI image generation.
+7. AI book creation.
+8. AI comic creation.
+9. AI manga creation.
+10. Children's book creator.
+11. Character consistency system.
+12. World-building system.
+13. Rich-text editor.
+14. Comic panel editor.
+15. Audiobook generation.
+16. Translation tools.
+17. Cover designer.
+18. Project library.
+19. PDF export.
+20. EPUB export.
+21. DOCX export.
+22. Marketplace.
+23. Marketing studio.
+24. Team collaboration.
+25. Payments.
+26. Subscription management.
+27. Administrator dashboard.
+28. Security and privacy.
+29. Technical documentation.
+30. Production deployment instructions.
+
+# 37. MOST IMPORTANT EXECUTION INSTRUCTIONS
+
+Do not stop after building the homepage.
+
+Do not build a static prototype.
+
+Do not use fake AI outputs.
+
+Do not create buttons that do nothing.
+
+Do not pretend an export succeeded when no file was created.
+
+Do not claim an audiobook exists when audio has not been generated.
+
+Do not claim a book has been published externally unless the publishing platform confirms it.
+
+Use actual AI APIs, persistent storage, and backend processing.
+
+Implement every core workflow end-to-end.
+
+If a service needs credentials, build the integration and clearly explain how to configure it.
+
+If a feature cannot be completed because credentials or provider access are missing, show a clear setup requirement instead of simulating success.
+
+Prioritize the first functional workflow:
+
+USER IDEA
+→ PROJECT CREATION
+→ AI STORY OUTLINE
+→ CHARACTER GENERATION
+→ CHAPTER GENERATION
+→ ILLUSTRATION GENERATION
+→ EDITABLE BOOK
+→ PDF/EPUB EXPORT
+→ SAVED PROJECT.
+
+Start by creating the complete architecture, database schema, responsive frontend, and the first working AI book-generation workflow.
+
+After that, continue implementing the remaining phases without breaking existing functionality.
+
+The final goal is to launch STORY VERSE AI as a professional, scalable AI publishing platform where anyone can turn an idea into a complete, illustrated, narrated, editable, and publishable book or comic.

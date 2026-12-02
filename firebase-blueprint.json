@@ -1,0 +1,471 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account profile, role, plan, and credit balance.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 320 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 2048 },
+        "role": { "type": "string", "enum": ["user", "pro_author", "publisher", "administrator"] },
+        "plan": { "type": "string", "enum": ["free", "pro", "author", "publisher", "enterprise"] },
+        "credits": { "type": "number" },
+        "suspended": { "type": "boolean" },
+        "authorBio": { "type": "string", "maxLength": 2000 },
+        "authorWebsite": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "plan", "credits", "suspended", "createdAt", "updatedAt"]
+    },
+    "PublicAuthorProfile": {
+      "title": "PublicAuthorProfile",
+      "description": "Publicly visible author showcase without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "authorBio": { "type": "string", "maxLength": 2000 },
+        "authorWebsite": { "type": "string", "maxLength": 512 },
+        "photoURL": { "type": "string", "maxLength": 2048 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "updatedAt"]
+    },
+    "StoryProject": {
+      "title": "StoryProject",
+      "description": "Core creative project for books, comics, manga, or children's books.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "format": { "type": "string", "enum": ["novel", "comic", "manga", "childrens", "illustrated"] },
+        "genre": { "type": "string", "maxLength": 80 },
+        "targetAudience": { "type": "string", "maxLength": 120 },
+        "writingStyle": { "type": "string", "maxLength": 120 },
+        "pov": { "type": "string", "maxLength": 60 },
+        "tone": { "type": "string", "maxLength": 80 },
+        "language": { "type": "string", "maxLength": 60 },
+        "readingLevel": { "type": "string", "maxLength": 60 },
+        "ageCategory": { "type": "string", "maxLength": 40 },
+        "readingDirection": { "type": "string", "enum": ["ltr", "rtl"] },
+        "status": { "type": "string", "enum": ["draft", "generating", "ready", "published", "archived"] },
+        "visibility": { "type": "string", "enum": ["private", "team", "public"] },
+        "seriesName": { "type": "string", "maxLength": 160 },
+        "seriesOrder": { "type": "number" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "isbn": { "type": "string", "maxLength": 32 },
+        "coverImageUrl": { "type": "string", "maxLength": 350000 },
+        "coverConfig": { "type": "object", "properties": {} },
+        "prompt": { "type": "string", "maxLength": 4000 },
+        "outline": { "type": "string", "maxLength": 25000 },
+        "wordCount": { "type": "number" },
+        "chapterCount": { "type": "number" },
+        "illustrationCount": { "type": "number" },
+        "progressStage": { "type": "string", "maxLength": 120 },
+        "memberIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "format", "genre", "status", "visibility", "memberIds", "createdAt", "updatedAt"]
+    },
+    "Chapter": {
+      "title": "Chapter",
+      "description": "Individual chapter or storybook page within a project.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "order": { "type": "number" },
+        "title": { "type": "string", "maxLength": 200 },
+        "summary": { "type": "string", "maxLength": 4000 },
+        "content": { "type": "string", "maxLength": 150000 },
+        "wordCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["planned", "draft", "reviewed", "approved"] },
+        "illustrationUrl": { "type": "string", "maxLength": 350000 },
+        "translatedLanguage": { "type": "string", "maxLength": 60 },
+        "translatedTitle": { "type": "string", "maxLength": 200 },
+        "translatedContent": { "type": "string", "maxLength": 150000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "order", "title", "content", "status", "createdAt", "updatedAt"]
+    },
+    "ComicPage": {
+      "title": "ComicPage",
+      "description": "Comic or manga page containing structured panels, bubbles, captions, and SFX.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "pageNumber": { "type": "number" },
+        "layoutType": { "type": "string", "enum": ["2-panel", "3-panel", "4-panel", "6-panel", "9-panel", "manga-dynamic", "custom"] },
+        "readingDirection": { "type": "string", "enum": ["ltr", "rtl"] },
+        "panels": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "pageNumber", "layoutType", "readingDirection", "panels", "createdAt", "updatedAt"]
+    },
+    "CharacterSheet": {
+      "title": "CharacterSheet",
+      "description": "Reusable character consistency sheet with traits and reference image.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "age": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "maxLength": 80 },
+        "bio": { "type": "string", "maxLength": 4000 },
+        "personality": { "type": "string", "maxLength": 1500 },
+        "appearance": { "type": "string", "maxLength": 2000 },
+        "hair": { "type": "string", "maxLength": 300 },
+        "eyes": { "type": "string", "maxLength": 300 },
+        "skin": { "type": "string", "maxLength": 300 },
+        "clothing": { "type": "string", "maxLength": 1000 },
+        "accessories": { "type": "string", "maxLength": 800 },
+        "bodyType": { "type": "string", "maxLength": 300 },
+        "expressions": { "type": "string", "maxLength": 800 },
+        "poses": { "type": "string", "maxLength": 800 },
+        "relationships": { "type": "string", "maxLength": 1200 },
+        "development": { "type": "string", "maxLength": 1500 },
+        "referenceImageUrl": { "type": "string", "maxLength": 350000 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "name", "approved", "createdAt", "updatedAt"]
+    },
+    "WorldBible": {
+      "title": "WorldBible",
+      "description": "Story universe rules, kingdoms, magic/technology, cultures, and locations.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 6000 },
+        "kingdoms": { "type": "string", "maxLength": 4000 },
+        "cities": { "type": "string", "maxLength": 4000 },
+        "cultures": { "type": "string", "maxLength": 4000 },
+        "history": { "type": "string", "maxLength": 6000 },
+        "magicOrTechSystem": { "type": "string", "maxLength": 4000 },
+        "organizations": { "type": "string", "maxLength": 3000 },
+        "languages": { "type": "string", "maxLength": 2000 },
+        "politicalStructures": { "type": "string", "maxLength": 3000 },
+        "importantEvents": { "type": "string", "maxLength": 4000 },
+        "locations": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "name", "createdAt", "updatedAt"]
+    },
+    "IllustrationAsset": {
+      "title": "IllustrationAsset",
+      "description": "Generated or uploaded illustration stored for a project.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "prompt": { "type": "string", "maxLength": 3000 },
+        "style": { "type": "string", "maxLength": 80 },
+        "aspectRatio": { "type": "string", "maxLength": 20 },
+        "category": { "type": "string", "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 450000 },
+        "sourceType": { "type": "string", "enum": ["ai", "uploaded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "title", "style", "imageUrl", "sourceType", "createdAt", "updatedAt"]
+    },
+    "AudiobookChapter": {
+      "title": "AudiobookChapter",
+      "description": "Synthesized chapter narration audio asset.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "chapterId": { "type": "string", "maxLength": 128 },
+        "chapterTitle": { "type": "string", "maxLength": 200 },
+        "voiceName": { "type": "string", "maxLength": 60 },
+        "style": { "type": "string", "maxLength": 200 },
+        "language": { "type": "string", "maxLength": 60 },
+        "speed": { "type": "number" },
+        "audioDataUrl": { "type": "string", "maxLength": 800000 },
+        "status": { "type": "string", "enum": ["ready", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "chapterId", "chapterTitle", "voiceName", "audioDataUrl", "status", "createdAt", "updatedAt"]
+    },
+    "PublishingExport": {
+      "title": "PublishingExport",
+      "description": "Export history record for PDF, EPUB 3, DOCX, HTML, or artwork.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "format": { "type": "string", "maxLength": 40 },
+        "trimSize": { "type": "string", "maxLength": 40 },
+        "fileName": { "type": "string", "maxLength": 220 },
+        "byteSize": { "type": "number" },
+        "status": { "type": "string", "enum": ["completed", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "format", "fileName", "byteSize", "status", "createdAt"]
+    },
+    "ProjectVersion": {
+      "title": "ProjectVersion",
+      "description": "Saved version snapshot for undo/restore.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "label": { "type": "string", "maxLength": 180 },
+        "wordCount": { "type": "number" },
+        "chaptersCount": { "type": "number" },
+        "snapshotText": { "type": "string", "maxLength": 250000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "label", "wordCount", "chaptersCount", "snapshotText", "createdAt"]
+    },
+    "MarketingAsset": {
+      "title": "MarketingAsset",
+      "description": "Generated promotional copy, social post, press kit, or campaign asset.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "platform": { "type": "string", "maxLength": 80 },
+        "campaignType": { "type": "string", "maxLength": 80 },
+        "tone": { "type": "string", "maxLength": 80 },
+        "language": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 20000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "platform", "campaignType", "title", "body", "createdAt"]
+    },
+    "ProjectComment": {
+      "title": "ProjectComment",
+      "description": "Editorial collaboration comment on a project or chapter.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "chapterId": { "type": "string", "maxLength": 128 },
+        "body": { "type": "string", "maxLength": 3000 },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "authorId", "authorName", "projectId", "body", "resolved", "createdAt", "updatedAt"]
+    },
+    "ProjectMember": {
+      "title": "ProjectMember",
+      "description": "Collaborator role assignment inside a project workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 320 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "administrator", "author", "editor", "illustrator", "reviewer", "viewer"] },
+        "taskNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "userId", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "MarketplaceListing": {
+      "title": "MarketplaceListing",
+      "description": "Publicly listed book, comic, manga, template, or authorized artwork.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["book", "comic", "manga", "childrens", "template", "illustration"] },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "genre": { "type": "string", "maxLength": 80 },
+        "priceCents": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "previewText": { "type": "string", "maxLength": 12000 },
+        "coverImageUrl": { "type": "string", "maxLength": 350000 },
+        "rightsConfirmed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "flagged", "removed"] },
+        "ratingSum": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "downloadsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "category", "title", "description", "priceCents", "rightsConfirmed", "status", "createdAt", "updatedAt"]
+    },
+    "MarketplaceReview": {
+      "title": "MarketplaceReview",
+      "description": "Verified reader rating and review on a marketplace listing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Marketplace or subscription checkout order record.",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string", "maxLength": 128 },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "listingId": { "type": "string", "maxLength": 128 },
+        "itemTitle": { "type": "string", "maxLength": 200 },
+        "amountCents": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "paymentProvider": { "type": "string", "enum": ["free", "stripe"] },
+        "status": { "type": "string", "enum": ["completed", "pending", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "sellerId", "listingId", "itemTitle", "amountCents", "currency", "paymentProvider", "status", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app alert for generation, export, security, or billing events.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["generation", "export", "billing", "security", "team"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "message", "read", "createdAt"]
+    },
+    "CreditTransaction": {
+      "title": "CreditTransaction",
+      "description": "Ledger entry for AI credit usage or admin adjustment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "delta": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 200 },
+        "jobType": { "type": "string", "maxLength": 80 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "delta", "reason", "jobType", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Security and administrative action log.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 320 },
+        "action": { "type": "string", "maxLength": 160 },
+        "targetType": { "type": "string", "maxLength": 80 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "action", "targetType", "targetId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account records"
+    },
+    "/publicAuthors/{userId}": {
+      "schema": { "$ref": "#/entities/PublicAuthorProfile" },
+      "description": "Public author profile cards without PII"
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/StoryProject" },
+      "description": "User creative projects"
+    },
+    "/projects/{projectId}/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/Chapter" },
+      "description": "Project chapters and story pages"
+    },
+    "/projects/{projectId}/comicPages/{pageId}": {
+      "schema": { "$ref": "#/entities/ComicPage" },
+      "description": "Comic and manga page layouts and panels"
+    },
+    "/projects/{projectId}/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/CharacterSheet" },
+      "description": "Character consistency database per project"
+    },
+    "/projects/{projectId}/worlds/{worldId}": {
+      "schema": { "$ref": "#/entities/WorldBible" },
+      "description": "World-building rules and lore per project"
+    },
+    "/projects/{projectId}/illustrations/{illustrationId}": {
+      "schema": { "$ref": "#/entities/IllustrationAsset" },
+      "description": "Illustrations and covers per project"
+    },
+    "/projects/{projectId}/audiobooks/{audioId}": {
+      "schema": { "$ref": "#/entities/AudiobookChapter" },
+      "description": "Synthesized chapter audio files"
+    },
+    "/projects/{projectId}/exports/{exportId}": {
+      "schema": { "$ref": "#/entities/PublishingExport" },
+      "description": "Export audit log per project"
+    },
+    "/projects/{projectId}/versions/{versionId}": {
+      "schema": { "$ref": "#/entities/ProjectVersion" },
+      "description": "Version snapshots per project"
+    },
+    "/projects/{projectId}/marketing/{assetId}": {
+      "schema": { "$ref": "#/entities/MarketingAsset" },
+      "description": "Marketing copy and campaign assets"
+    },
+    "/projects/{projectId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ProjectComment" },
+      "description": "Team editorial comments"
+    },
+    "/projects/{projectId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/ProjectMember" },
+      "description": "Team collaborator memberships"
+    },
+    "/marketplace/{listingId}": {
+      "schema": { "$ref": "#/entities/MarketplaceListing" },
+      "description": "Marketplace published books, comics, templates, and artwork"
+    },
+    "/marketplace/{listingId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/MarketplaceReview" },
+      "description": "Marketplace ratings and reviews"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Purchase and free claim orders"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User alerts"
+    },
+    "/creditTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/CreditTransaction" },
+      "description": "User credit ledger"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Security and admin audit trail"
+    }
+  }
+}
